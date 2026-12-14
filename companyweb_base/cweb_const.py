@@ -6,6 +6,8 @@
 # Companyweb is ok with those keys being visible on Github
 SERVICE_INTEGRATOR_ID = "acsone"
 SERVICE_INTEGRATOR_SECRET = "ECAB8ACF-9AE1-4E90-BD0D-05A1F47A3FE9"
+# HTTP header identifying the calling software, to ease Companyweb support
+API_CLIENT_NAME = "odoo"
 COUNTRY_CODE_BELGIUM = "BE"
 COUNTRY_CODE_NETHERLANDS = "NL"
 COUNTRY_CODE_LUXEMBOURG = "LU"

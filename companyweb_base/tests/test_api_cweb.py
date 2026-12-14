@@ -16,6 +16,7 @@ from ..models.res_partner import (
     CWEB_SYNC_STATUS_NONE,
     CWEB_SYNC_STATUS_PENDING,
 )
+from . import common
 from .common import TEST_LOGIN, TEST_PASSWORD, CwebTestCommon
 
 # Values saved in cassette. We don't test
@@ -182,8 +183,15 @@ class TestApiCweb(CwebTestCommon):
         self._set_credentials()
         partner = self._create_partner()
         self.assertTrue(partner.cweb_show_button_enhance)
-        result = partner.cweb_button_enhance()
+        with patch.object(common, "_super_send", wraps=common._super_send) as send:
+            result = partner.cweb_button_enhance()
         self.assertEqual(result.get("params", {}).get("type"), "success")
+        # Both WSDL download and service call identify the client
+        sent_requests = [call.args[1] for call in send.call_args_list]
+        self.assertEqual({r.method for r in sent_requests}, {"GET", "POST"})
+        for request in sent_requests:
+            self.assertEqual(request.headers["Api-Client-Name"], "odoo")
+            self.assertEqual(request.headers["Api-Client-Version"], "20")
         self.assertTrue(partner.cweb_show_button_address)
         self.assertTrue(partner.cweb_show_tab)
         for cweb_field, expected_result in EXPECTED_VALUES.items():

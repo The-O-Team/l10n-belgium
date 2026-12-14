@@ -4,11 +4,14 @@
 from datetime import UTC, datetime
 from hashlib import sha1
 
-from zeep import Client
+from zeep import Client, Transport
 from zeep.helpers import serialize_object
+
+from odoo.release import version_info
 
 from .cweb_const import (
     ALLOWED_COUNTRY_CODES,
+    API_CLIENT_NAME,
     BALANCE_FIELDS,
     BALANCE_NESTED_FIELDS,
     DATA_FIELDS,
@@ -208,11 +211,26 @@ def _cweb_get_service_args(**kwargs):
     return service, args, missing
 
 
+def cweb_get_client(url):
+    """
+    Return a SOAP client identifying itself to Companyweb on every request
+    """
+    transport = Transport()
+    # Set on the session, so that the WSDL download is identified as well
+    transport.session.headers.update(
+        {
+            "Api-Client-Name": API_CLIENT_NAME,
+            "Api-Client-Version": str(version_info[0]),
+        }
+    )
+    return Client(url, transport=transport)
+
+
 def _cweb_get(url, service, login, password, lang, args):
     """
     Call a Companyweb service and return status, result
     """
-    client = Client(url)
+    client = cweb_get_client(url)
     call = getattr(client.service, service)
     response = call(
         dict(
