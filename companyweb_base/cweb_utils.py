@@ -1,14 +1,17 @@
 # Copyright 2025 ACSONE SA/NV (<http://acsone.eu>)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime
+from datetime import UTC, datetime
 from hashlib import sha1
 
-from zeep import Client
+from zeep import Client, Transport
 from zeep.helpers import serialize_object
+
+from odoo.release import version_info
 
 from .cweb_const import (
     ALLOWED_COUNTRY_CODES,
+    API_CLIENT_NAME,
     BALANCE_FIELDS,
     BALANCE_NESTED_FIELDS,
     DATA_FIELDS,
@@ -83,7 +86,7 @@ def get_nested_values(data):
     - etc
     """
     values = {}
-    for field in NESTED_FIELDS.keys():
+    for field in NESTED_FIELDS:
         enable, value = get_value(data, field)
         values[get_enable_field(field)] = enable
         for nested_field in NESTED_FIELDS[field]:
@@ -146,7 +149,7 @@ def _cweb_create_hash(login, password, secret):
     """
     Create loginhash for API
     """
-    today = datetime.now().strftime(DATE_FORMAT)
+    today = datetime.now(UTC).strftime(DATE_FORMAT)
     text = (today + login + password + secret).lower()
     return sha1(text.encode(HASH_ENCODING)).hexdigest()
 
@@ -208,11 +211,26 @@ def _cweb_get_service_args(**kwargs):
     return service, args, missing
 
 
+def cweb_get_client(url):
+    """
+    Return a SOAP client identifying itself to Companyweb on every request
+    """
+    transport = Transport()
+    # Set on the session, so that the WSDL download is identified as well
+    transport.session.headers.update(
+        {
+            "Api-Client-Name": API_CLIENT_NAME,
+            "Api-Client-Version": str(version_info[0]),
+        }
+    )
+    return Client(url, transport=transport)
+
+
 def _cweb_get(url, service, login, password, lang, args):
     """
     Call a Companyweb service and return status, result
     """
-    client = Client(url)
+    client = cweb_get_client(url)
     call = getattr(client.service, service)
     response = call(
         dict(
@@ -234,10 +252,7 @@ def _cweb_get(url, service, login, password, lang, args):
             result = (res_dict["SearchResponseList"] or {}).get(
                 "SearchResponseItem", []
             )
-        elif service == "Alerts_AddListOfCompanies":
-            # Returns dict
-            result = res_dict
-        elif service == "Alerts_FetchBulk":
+        elif service == "Alerts_AddListOfCompanies" or service == "Alerts_FetchBulk":
             # Returns dict
             result = res_dict
         elif service in ("GetCompanyByVat", "GetCompanyByRegistrationNumber"):

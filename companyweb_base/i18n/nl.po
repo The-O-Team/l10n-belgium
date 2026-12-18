@@ -77,7 +77,7 @@ msgstr ""
 #: model:ir.actions.server,name:companyweb_base.action_companyweb_push_partner
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Add to Companyweb Alerts"
-msgstr ""
+msgstr "Voeg toe aan Alerts"
 
 #. module: companyweb_base
 #. odoo-python
@@ -129,7 +129,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_balance_year
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_balance_year
 msgid "Book Year"
-msgstr ""
+msgstr "Boekjaar"
 
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_credential_wizard
@@ -154,7 +154,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 #: model_terms:ir.ui.view,arch_db:companyweb_base.res_config_settings_view_form
 msgid "Commercial Name"
-msgstr ""
+msgstr "Commerciële naam"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_url_report
@@ -184,7 +184,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_registry
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_registry
 msgid "Company Registry"
-msgstr ""
+msgstr "Ondernemingsnummer"
 
 #. module: companyweb_base
 #: model:ir.model.fields,help:companyweb_base.field_res_partner__cweb_vat
@@ -479,7 +479,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_search_wizard_line__country_code
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Country Code"
-msgstr ""
+msgstr "Landcode"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_base_credential_wizard_base__create_uid
@@ -503,13 +503,13 @@ msgstr ""
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Credit Limit"
-msgstr ""
+msgstr "Kredietlimiet"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_creditLimit_info
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_creditLimit_info
 msgid "Credit Limit Info"
-msgstr ""
+msgstr "Kredietlimiet info"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_address_enable
@@ -752,7 +752,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_endDate
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_endDate
 msgid "End Date"
-msgstr ""
+msgstr "Einddatum"
 
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
@@ -911,7 +911,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_result
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_result
 msgid "Gross Margin"
-msgstr ""
+msgstr "Brutomarge"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_result_unset
@@ -928,7 +928,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_image_tag
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_image_tag
 msgid "Health Barometer"
-msgstr ""
+msgstr "Gezondheidsbarometer"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_base_credential_wizard_abstract__id
@@ -983,7 +983,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_lastupdate
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_lastupdate
 msgid "Last Update"
-msgstr "Laatste Bijwerken"
+msgstr "Laatste update"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_base_credential_wizard_base__write_uid
@@ -1003,7 +1003,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_jur_form
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_jur_form
 msgid "Legal Form"
-msgstr ""
+msgstr "Vorm"
 
 #. module: companyweb_base
 #: model:ir.model.fields,help:companyweb_base.field_res_partner__cweb_jur_form
@@ -1015,7 +1015,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_liable_party
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_liable_party
 msgid "Liable Party"
-msgstr ""
+msgstr "403-verklaring aansprakelijk bedrijf"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_base_credential_wizard_abstract__cweb_login
@@ -1033,7 +1033,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_main_industry
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_main_industry
 msgid "Main Industry"
-msgstr ""
+msgstr "Hoofd nace"
 
 #. module: companyweb_base
 #. odoo-python
@@ -1091,7 +1091,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_industries
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_industries
 msgid "Other Activities"
-msgstr ""
+msgstr "Nace"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_search_wizard__partner_id
@@ -1117,12 +1117,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_url_payment_experience
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_url_payment_experience
 msgid "Payment Experience"
-msgstr ""
+msgstr "Betalingservaring"
 
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Payment Experience Report"
-msgstr ""
+msgstr "Betalingservaring"
 
 #. module: companyweb_base
 #: model:ir.model.fields.selection,name:companyweb_base.selection__res_partner__companyweb_sync_status__pending
@@ -1133,7 +1133,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 #: model_terms:ir.ui.view,arch_db:companyweb_base.res_config_settings_view_form
 msgid "Phone"
-msgstr ""
+msgstr "Telefoon"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_prefLang_id
@@ -1153,7 +1153,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_addedValue
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_addedValue
 msgid "Profit/Loss of the Book Year"
-msgstr ""
+msgstr "Winst/verlies van het boekjaar"
 
 #. module: companyweb_base
 #: model:ir.model.fields,help:companyweb_base.field_res_partner__cweb_rsin_number
@@ -1168,7 +1168,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_peppol
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_peppol
 msgid "Registered on Peppol"
-msgstr ""
+msgstr "Peppol"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_companyweb_search_wizard_line__registry
@@ -1178,7 +1178,7 @@ msgstr ""
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Reports"
-msgstr ""
+msgstr "Rapporten "
 
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_credential_wizard
@@ -1209,7 +1209,7 @@ msgstr ""
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 msgid "Seat"
-msgstr ""
+msgstr "Adres"
 
 #. module: companyweb_base
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_search_wizard_line_form_view
@@ -1291,7 +1291,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_closed_date
 #: model:ir.model.fields,field_description:companyweb_base.field_res_users__cweb_closed_date
 msgid "To Date"
-msgstr ""
+msgstr "Boekjaar tot"
 
 #. module: companyweb_base
 #: model:ir.model.fields,field_description:companyweb_base.field_res_partner__cweb_turnover
@@ -1304,7 +1304,7 @@ msgstr "Omzet"
 #: model_terms:ir.ui.view,arch_db:companyweb_base.companyweb_partner_view
 #: model_terms:ir.ui.view,arch_db:companyweb_base.res_config_settings_view_form
 msgid "VAT"
-msgstr ""
+msgstr "Btw"
 
 #. module: companyweb_base
 #: model:res.groups,name:companyweb_base.cweb_view

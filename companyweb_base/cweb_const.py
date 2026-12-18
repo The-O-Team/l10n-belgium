@@ -6,6 +6,8 @@
 # Companyweb is ok with those keys being visible on Github
 SERVICE_INTEGRATOR_ID = "acsone"
 SERVICE_INTEGRATOR_SECRET = "ECAB8ACF-9AE1-4E90-BD0D-05A1F47A3FE9"
+# HTTP header identifying the calling software, to ease Companyweb support
+API_CLIENT_NAME = "odoo"
 COUNTRY_CODE_BELGIUM = "BE"
 COUNTRY_CODE_NETHERLANDS = "NL"
 COUNTRY_CODE_LUXEMBOURG = "LU"
@@ -22,6 +24,14 @@ ALLOWED_COUNTRY_CODES = (
     COUNTRY_CODE_LUXEMBOURG,
     COUNTRY_CODE_NETHERLANDS,
 )
+# Odoo additional identifier key (res.partner.additional_identifiers)
+# holding the company registry for each supported country
+REGISTRY_IDENTIFIER_KEYS_BY_COUNTRY_CODE = {
+    COUNTRY_CODE_BELGIUM: "BE_EN",  # KBO/BCE
+    COUNTRY_CODE_FRANCE: "FR_SIREN",
+    COUNTRY_CODE_LUXEMBOURG: "LU_EN",  # RCS
+    COUNTRY_CODE_NETHERLANDS: "NL_KVK",
+}
 SYNC_PAGE_SIZE = 100  # 1-100
 DATE_FORMAT = "%Y%m%d"
 HASH_ENCODING = "utf-8"
@@ -99,9 +109,9 @@ DATE_FIELDS = [
     "cweb_endDate",
 ]
 # Each key requires a config field 'fill_<field_name>' on company
+# cweb_registry is not in this map: it is stored in additional_identifiers
 FILL_FIELD_MAP = {
     "cweb_name": "name",
-    "cweb_commercial_name": "company_name",
     "cweb_street": "street",
     "cweb_zip": "zip",
     "cweb_city": "city",
@@ -110,7 +120,6 @@ FILL_FIELD_MAP = {
     "cweb_website": "website",
     "cweb_phone": "phone",
     "cweb_vat": "vat",
-    "cweb_registry": "company_registry",
 }
 
 # COMPANYWEB API DATA KEYS
